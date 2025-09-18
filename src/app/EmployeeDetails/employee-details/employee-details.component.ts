@@ -1,0 +1,20 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-employee-details',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './employee-details.component.html',
+  styleUrls: ['./employee-details.component.css']
+})
+export class EmployeeDetailsComponent implements OnInit {
+  employees: any[] = [];
+
+  constructor(private authService: AuthService) {}
+
+  ngOnInit() {
+    this.employees = this.authService.getAllUsers();
+  }
+}

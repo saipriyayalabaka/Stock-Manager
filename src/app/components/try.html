@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';   // 👈 Import FormsModule
+
+@Component({
+  selector: 'app-material-dashboard',
+  standalone: true,              // 👈 standalone project
+  imports: [FormsModule],        // 👈 Add FormsModule here
+  templateUrl: './material-dashboard.component.html',
+  styleUrls: ['./material-dashboard.component.css']
+})
+export class MaterialDashboardComponent {
+  newMaterial: any = {
+    id: '',
+    name: '',
+    type: '',
+    quantity: 0,
+    entryDate: new Date().toISOString().split('T')[0], // today's date
+    expiryDate: '',
+    vendorName: '',
+    vendorContact: ''
+  };
+}

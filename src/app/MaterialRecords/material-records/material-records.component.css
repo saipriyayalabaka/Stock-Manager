@@ -1,0 +1,111 @@
+/* General page styling */
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7fa;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Table heading */
+h2 {
+  text-align: center;
+  color: #007bff;
+  margin: 30px 0 20px 0;
+  font-size: 28px;
+}
+
+/* Table styling */
+table {
+  width: 90%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Table header */
+thead {
+  background: linear-gradient(to right, #007bff, #00c6ff);
+  color: #f6e3d4;
+}
+
+thead th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 900;
+  font-size: large;
+  
+}
+
+/* Table body */
+tbody {
+  background-color: #fff;
+}
+
+tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  font-weight: 500;
+}
+
+/* Expired and Near Expiry row colors */
+tbody tr.expired {
+  background-color: rgba(227, 64, 64, 0.6);  /* red */
+  color: #fff;
+}
+
+tbody tr.near-expiry {
+  background-color: #fff3cd; /* orange */
+  animation: blink 0.5s infinite;
+  color: #fff;
+}
+@keyframes blink {
+  0%, 100% { background-color: #fcc205bc; }
+  50% { background-color: #edb50cd6; }
+}
+
+/* Hover effect for all rows */
+/* tbody tr:hover {
+  background-color: #e0f7fa;
+  transform: scale(1.01);
+  transition: 0.3s;
+} */
+
+/* Alternate row colors for normal rows */
+tbody tr:not(.expired):not(.near-expiry):nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  
+  thead tr {
+    display: none;
+  }
+
+  tbody tr {
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  tbody td {
+    padding: 8px;
+    text-align: right;
+    position: relative;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: 600;
+    text-align: left;
+  }
+}

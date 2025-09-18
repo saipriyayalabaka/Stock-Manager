@@ -1,0 +1,30 @@
+<div class="employee-container">
+  <h2>Registered Employees</h2>
+
+  <table class="employee-table" *ngIf="employees.length > 0; else noEmployees">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Contact</th>
+        <th>Department</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.userId }}</td>
+        <td>{{ emp.fullName }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.contact }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.role }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noEmployees>
+    <p>No employees registered yet.</p>
+  </ng-template>
+</div>

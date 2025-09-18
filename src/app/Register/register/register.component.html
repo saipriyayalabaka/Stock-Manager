@@ -1,0 +1,49 @@
+<div class="auth-container">
+  <h2>📝 Employee Registration</h2>
+  <form (ngSubmit)="onRegister()">
+    <!-- Basic Info -->
+    <input type="text" placeholder="Full Name" [(ngModel)]="fullName" name="fullName" required />
+    <input type="text" placeholder="Choose a User ID" [(ngModel)]="userId" name="userId" required />
+<!-- Password field with eye icon -->
+    <div class="password-wrapper">
+      <input 
+        [type]="showPassword ? 'text' : 'password'" 
+        placeholder="Password" 
+        [(ngModel)]="password" 
+        name="password" 
+        required 
+      />
+      <span class="toggle-password" (click)="togglePassword()">
+        <i *ngIf="showPassword" class="fa fa-eye-slash"></i>
+        <i *ngIf="!showPassword" class="fa fa-eye"></i>
+      </span>
+    </div>
+    <input type="email" placeholder="Email Address" [(ngModel)]="email" name="email" required />
+    <input type="text" placeholder="Contact Number" [(ngModel)]="contact" name="contact" required maxlength="10"/>
+
+    <!-- Dropdowns -->
+    <select [(ngModel)]="department" name="department" required>
+      <option value="" disabled selected>Select Department</option>
+      <option value="Production">Production</option>
+      <option value="Quality">Quality</option>
+      <option value="HR">HR</option>
+      <option value="Finance">Finance</option>
+    </select>
+
+    <select [(ngModel)]="role" name="role" required>
+      <option value="" disabled selected>Select Role</option>
+      <option value="Admin">Admin</option>
+      <option value="Manager">Manager</option>
+      <option value="Employee">Employee</option>
+    </select>
+
+    <!-- Submit -->
+    <button type="submit">Register</button>
+
+    <!-- Messages -->
+    <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  </form>
+
+  <p>Already have an account? <a routerLink="/login">Login here</a></p>
+</div>

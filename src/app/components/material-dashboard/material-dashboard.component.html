@@ -1,0 +1,61 @@
+<h2>📊 Material Dashboard</h2>
+
+<div class="summary-container">
+  <div class="summary-card total">
+    <strong>Total Materials</strong><br>
+    <span>{{ totalCount }}</span>
+  </div>
+  <div class="summary-card expired">
+    <strong>Expired Materials</strong> <br> 
+    <span>{{ expiredCount }}</span>
+  </div>
+  <div class="summary-card near-expiry">
+    <strong>Near Expiry (7 days)</strong> <br>  
+    <span>{{ expiringSoonCount }}</span>
+  </div>
+</div>
+
+<hr />
+
+<!-- ✅ Tables side by side -->
+<div class="tables-container">
+  <div class="table-card expired">
+    <h3 class="expired">Expired Materials</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let material of expiredMaterials">
+          <td>{{ material.name }}</td>
+          <td>{{ material.type }}</td>
+          <td>{{ material.expiryDate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card near-expiry">
+    <h3 class="near-expiry">Near Expiry Materials</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Expiry Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let material of expiringSoonMaterials">
+          <td>{{ material.name }}</td>
+          <td>{{ material.type }}</td>
+          <td>{{ material.expiryDate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

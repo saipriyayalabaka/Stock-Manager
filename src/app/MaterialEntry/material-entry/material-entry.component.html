@@ -1,0 +1,50 @@
+<h2>Material Entry Form</h2>
+<div class="form-container">
+<form #materialForm="ngForm" (ngSubmit)="addMaterial()">
+  <div>
+    <label>Material Name:</label>
+    <input type="text" [(ngModel)]="newMaterial.name" name="name" required />
+  </div>
+
+  <div>
+    <label>Material Type:</label>
+    <select [(ngModel)]="newMaterial.type" name="type" required>
+      <option value="Gas">Gas</option>
+      <option value="Liquid">Liquid</option>
+      <option value="Crystal">Crystal</option>
+      <option value="Solid">Solid</option>
+      <option value="Powder">Powder</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Quantity:</label>
+    <input type="number" [(ngModel)]="newMaterial.quantity" name="quantity" required />
+  </div>
+
+  <div>
+    <label>Entry Date:</label>
+    <input type="date" [value]="newMaterial.entryDate" disabled />
+  </div>
+
+  <div>
+    <label>Expiry Date:</label>
+    <input type="date" [(ngModel)]="newMaterial.expiryDate" name="expiryDate" required />
+  </div>
+
+  <div>
+    <label>Vendor Name:</label>
+    <input type="text" [(ngModel)]="newMaterial.vendorName" name="vendorName" required />
+  </div>
+
+  <div>
+    <label>Vendor Contact:</label>
+    <input type="text" [(ngModel)]="newMaterial.vendorContact" name="vendorContact" required />
+  </div>
+
+  <button type="submit">Add Material</button>
+  <a routerLink="/material-records"><button type="submit">View Materials</button></a>
+</form>
+  <div *ngIf="notification" class="toast">{{ notification }}</div>
+
+</div>

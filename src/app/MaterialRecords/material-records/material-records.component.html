@@ -1,0 +1,33 @@
+<h2>Material Inventory (FIFO)</h2>
+<table border="1" *ngIf="materials.length > 0">
+  <thead>
+    <tr>
+      <th>Material ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Quantity</th>
+      <th>Entry Date</th>
+      <th>Expiry Date</th>
+      <th>Vendor Name</th>
+      <th>Vendor Contact</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let m of materials"
+      [ngClass]="{
+        expired: isExpired(m.expiryDate),
+        'near-expiry': isNearExpiry(m.expiryDate)
+      }"
+    >
+      <td data-label="Material ID">{{ m.id }}</td>
+      <td data-label="Name">{{ m.name }}</td>
+      <td data-label="Type">{{ m.type }}</td>
+      <td data-label="Quantity">{{ m.quantity }}</td>
+      <td data-label="Entry Date">{{ m.entryDate }}</td>
+      <td data-label="Expiry Date">{{ m.expiryDate }}</td>
+      <td data-label="Vendor Name">{{ m.vendorName }}</td>
+      <td data-label="Vendor Contact">{{ m.vendorContact }}</td>
+    </tr>
+  </tbody>
+</table>

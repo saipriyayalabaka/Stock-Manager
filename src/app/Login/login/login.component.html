@@ -1,0 +1,32 @@
+<div class="auth-container">
+  <h2>🔑 Login</h2>
+  <form (ngSubmit)="onLogin()">
+
+    <input 
+      type="text" 
+      placeholder="User ID" 
+      [(ngModel)]="userId" 
+      name="userId" 
+      required 
+    />
+
+    <!-- Password field with eye icon -->
+    <div class="password-wrapper">
+      <input 
+        [type]="showPassword ? 'text' : 'password'" 
+        placeholder="Password" 
+        [(ngModel)]="password" 
+        name="password" 
+        required 
+      />
+      <span class="toggle-password" (click)="togglePassword()">
+        <i *ngIf="showPassword" class="fa fa-eye-slash"></i>
+        <i *ngIf="!showPassword" class="fa fa-eye"></i>
+      </span>
+    </div>
+
+    <button type="submit">Login</button>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  </form>
+  <p>Don’t have an account? <a routerLink="/register">Register here</a></p>
+</div>
