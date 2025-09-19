@@ -53,4 +53,17 @@ export class MaterialRecordComponent implements OnInit {
     const diffDays = diffTime / (1000 * 3600 * 24);
     return diffDays >= 0 && diffDays <= 7;
   }
+  incrementQuantity(material: any) {
+  material.quantity++;
+  this.materialService.updateMaterialQuantity(material.id, material.quantity);
+}
+
+decrementQuantity(material: any) {
+  if (material.quantity > 0) {  // prevent negative quantities
+    material.quantity--;
+    this.materialService.updateMaterialQuantity(material.id, material.quantity);
+  }
+}
+
+
 }

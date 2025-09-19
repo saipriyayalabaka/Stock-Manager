@@ -37,7 +37,14 @@
       <td data-label="Material ID">{{ m.id }}</td>
       <td data-label="Name">{{ m.name }}</td>
       <td data-label="Type">{{ m.type }}</td>
-      <td data-label="Quantity">{{ m.quantity }}</td>
+<td data-label="Quantity">
+  <div class="quantity-box">
+    <button (click)="decrementQuantity(m)">−</button>
+    <span>{{ m.quantity | number:'2.0' }}</span>
+    <button (click)="incrementQuantity(m)">+</button>
+  </div>
+</td>
+
       <td data-label="Entry Date">{{ m.entryDate }}</td>
       <td data-label="Expiry Date">{{ m.expiryDate }}</td>
       <td data-label="Vendor Name">{{ m.vendorName }}</td>

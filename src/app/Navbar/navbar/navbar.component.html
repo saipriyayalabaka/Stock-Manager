@@ -38,11 +38,8 @@
     <ng-template #loggedInLinks>
       <li>
         <a routerLink="/profile" routerLinkActive="active">
-          <i class="fa-solid fa-user"></i> profile{{ user?.fullName }}
+          <i class="fa-solid fa-user"></i> {{ user?.fullName }}
         </a>
-      </li>
-      <li class="login-time" *ngIf="loginTime">
-        <small>⏰ {{ loginTime | date : "short" }}</small>
       </li>
       <li>
         <a (click)="onLogout()" routerLinkActive="active">
