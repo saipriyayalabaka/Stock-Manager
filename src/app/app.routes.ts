@@ -8,12 +8,14 @@ import { LoginComponent } from './Login/login/login.component';
 import { RegisterComponent } from './Register/register/register.component';
 import { LogoutComponent } from './Logout/logout/logout.component';
 import { AuthGuard } from './guards/auth.guard';
+import { ProfileComponent } from './profile/profile.component';
 
 export const routes: Routes = [
   { path: 'material-dashboard', component: MaterialDashboardComponent, canActivate: [AuthGuard] },
   { path: 'material-entry', component: MaterialEntryComponent, canActivate: [AuthGuard] },
   { path: 'material-records', component: MaterialRecordComponent, canActivate: [AuthGuard] },
   { path: 'employee-details', component: EmployeeDetailsComponent, canActivate: [AuthGuard] },
+  { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },  // ✅ Added
   { path: 'logout', component: LogoutComponent, canActivate: [AuthGuard] },
 
   // Public routes
@@ -28,4 +30,4 @@ export const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

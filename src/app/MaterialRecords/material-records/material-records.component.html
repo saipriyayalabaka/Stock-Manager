@@ -1,5 +1,18 @@
 <h2>Material Inventory (FIFO)</h2>
-<table border="1" *ngIf="materials.length > 0">
+
+<!-- 🔍 Search Input with Icon inside -->
+<div class="search-container">
+  <input
+    type="text"
+    placeholder="Search by Name, Type, or Vendor..."
+    [(ngModel)]="searchText"
+    (input)="filterMaterials()"
+  />
+  <i class="fa fa-search search-icon"></i>
+</div>
+
+<!-- ✅ Table always visible -->
+<table border="1">
   <thead>
     <tr>
       <th>Material ID</th>
@@ -13,8 +26,9 @@
     </tr>
   </thead>
   <tbody>
+    <!-- ✅ Show filtered rows -->
     <tr
-      *ngFor="let m of materials"
+      *ngFor="let m of filteredMaterials"
       [ngClass]="{
         expired: isExpired(m.expiryDate),
         'near-expiry': isNearExpiry(m.expiryDate)
@@ -28,6 +42,13 @@
       <td data-label="Expiry Date">{{ m.expiryDate }}</td>
       <td data-label="Vendor Name">{{ m.vendorName }}</td>
       <td data-label="Vendor Contact">{{ m.vendorContact }}</td>
+    </tr>
+
+    <!-- ✅ Show "No results" row if nothing matches -->
+    <tr *ngIf="filteredMaterials.length === 0">
+      <td colspan="8" style="text-align:center; color: gray;">
+        🚫 No matching materials found.
+      </td>
     </tr>
   </tbody>
 </table>

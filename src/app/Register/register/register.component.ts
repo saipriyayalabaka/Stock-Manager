@@ -31,6 +31,21 @@ togglePassword() {
     this.showPassword = !this.showPassword;
   }
 onRegister() {
+  // ✅ Password strictness
+  const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  if (!passwordRegex.test(this.password)) {
+    this.errorMessage = '⚠️ Password must be at least 8 chars, include uppercase, number & special character.';
+    return;
+  }
+
+  // ✅ Contact strictness (must be 10 digits)
+  const phoneRegex = /^[0-9]{10}$/;
+  if (!phoneRegex.test(this.contact)) {
+    this.errorMessage = '⚠️ Contact number must be exactly 10 digits.';
+    return;
+  }
+
+  // ✅ If validation passes, proceed
   const success = this.authService.register(this.userId, this.password, {
     fullName: this.fullName,
     email: this.email,
@@ -41,10 +56,8 @@ onRegister() {
 
   if (success) {
     this.successMessage = '✅ Registration successful! Redirecting...';
-    this.authService.login(this.userId, this.password);
-
     setTimeout(() => {
-      this.router.navigate(['/login']); // ✅ redirect to login
+      this.router.navigate(['/login']);
     }, 1500);
   } else {
     this.errorMessage = '⚠️ User ID already exists. Please try another.';

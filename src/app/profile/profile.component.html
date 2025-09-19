@@ -1,0 +1,17 @@
+<div class="profile-container" *ngIf="user">
+  <h2>👤 User Profile</h2>
+  <div class="profile-card">
+    <p><strong>Full Name:</strong> {{ user.fullName }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Contact:</strong> {{ user.contact }}</p>
+    <p><strong>Department:</strong> {{ user.department }}</p>
+    <p><strong>Role:</strong> {{ user.role }}</p>
+    <p><strong>Login Time:</strong> {{ loginTime | date:'medium' }}</p>
+
+    <button class="logout-btn" (click)="logout()"> <i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+</div>
+
+<div *ngIf="!user" class="no-user">
+  <p>Please log in to view your profile.</p>
+</div>

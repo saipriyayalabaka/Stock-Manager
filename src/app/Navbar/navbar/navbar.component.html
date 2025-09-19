@@ -2,41 +2,53 @@
   <div class="navbar-logo">
     <span class="logo-text">📦 Stock Manager</span>
   </div>
+
   <ul class="navbar-links">
     <li>
       <a routerLink="/material-dashboard" routerLinkActive="active">
         <i class="fa-solid fa-chart-line"></i> Dashboard
       </a>
     </li>
-
     <li>
       <a routerLink="/material-entry" routerLinkActive="active">
         <i class="fa-solid fa-file-circle-plus"></i> Material Entry
       </a>
     </li>
-
     <li>
       <a routerLink="/material-records" routerLinkActive="active">
         <i class="fa-solid fa-clipboard-list"></i> Material Records
       </a>
     </li>
-
     <li>
       <a routerLink="/employee-details" routerLinkActive="active">
         <i class="fa-solid fa-users"></i> Employee Details
       </a>
     </li>
 
-    <li>
-      <a routerLink="/" routerLinkActive="active">
-        <i class="fa-solid fa-right-to-bracket"></i> Login
-      </a>
-    </li>
+    <!-- Show Login if NOT logged in -->
+    <ng-container *ngIf="!isLoggedIn(); else loggedInLinks">
+      <li>
+        <a routerLink="/login" routerLinkActive="active">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+      </li>
+    </ng-container>
 
-    <li>
-      <a (click)="onLogout()" routerLinkActive="active">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout
-      </a>
-    </li>
+    <!-- Show Profile & Logout when logged in -->
+    <ng-template #loggedInLinks>
+      <li>
+        <a routerLink="/profile" routerLinkActive="active">
+          <i class="fa-solid fa-user"></i> profile{{ user?.fullName }}
+        </a>
+      </li>
+      <li class="login-time" *ngIf="loginTime">
+        <small>⏰ {{ loginTime | date : "short" }}</small>
+      </li>
+      <li>
+        <a (click)="onLogout()" routerLinkActive="active">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </li>
+    </ng-template>
   </ul>
 </nav>
