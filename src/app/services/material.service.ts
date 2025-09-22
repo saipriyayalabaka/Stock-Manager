@@ -1,46 +1,38 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MaterialService {
-  private materials: any[] = [];
+  private apiUrl = 'http://127.0.0.1:8000/materials';  // ✅ Backend URL
 
-  getMaterials() {
-    return this.materials;
+  constructor(private http: HttpClient) {}
+
+  /** ✅ Fetch all materials */
+  getMaterials(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl);
   }
 
-  addMaterial(material: any) {
-    // Auto-generate ID
-    material.id = this.materials.length > 0 
-      ? this.materials[this.materials.length - 1].id + 1 
-      : 1;
-
-    this.materials.push(material);
-
-    // Optional: Save in localStorage
-    localStorage.setItem('materials', JSON.stringify(this.materials));
+  /** ✅ Add a new material */
+  addMaterial(material: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl, material);
   }
 
-  loadFromStorage() {
-    const data = localStorage.getItem('materials');
-    if (data) {
-      this.materials = JSON.parse(data);
-    }
+  /** ✅ Update material quantity */
+  updateQuantity(id: number, quantity: number): Observable<any> {
+    return this.http.put<any>(
+      `${this.apiUrl}/${id}/quantity`,
+      {}, // request body (empty for now, since quantity is passed as query param)
+      {
+        params: { quantity: quantity.toString() } // ✅ properly send as query param
+      }
+    );
   }
-  updateMaterialQuantity(id: string, newQuantity: number) {
-  const materialsJson = localStorage.getItem('materials');
-  let materials = materialsJson ? JSON.parse(materialsJson) : [];
 
-  materials = materials.map((m: any) => {
-    if (m.id === id) {
-      return { ...m, quantity: newQuantity };
-    }
-    return m;
-  });
-
-  localStorage.setItem('materials', JSON.stringify(materials));
-}
-
-
+  /** 🔥 (Optional) Delete material by ID */
+  deleteMaterial(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/${id}`);
+  }
 }

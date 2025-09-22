@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './material-entry.component.html',
-  styleUrls: ['./material-entry.component.css']
+  styleUrls: ['./material-entry.component.css'],
 })
 export class MaterialEntryComponent {
   newMaterial: any = {
@@ -19,24 +19,34 @@ export class MaterialEntryComponent {
     entryDate: new Date().toISOString().split('T')[0],
     expiryDate: '',
     vendorName: '',
-    vendorContact: ''
+    vendorContact: '',
   };
+  errorMessage: string = '';
   notification: string | null = null; // 👈 for toast-like message
 
   constructor(private materialService: MaterialService) {}
 
   addMaterial() {
+    this.errorMessage = '';
+
+    // ✅ Phone number strictness (10 digits only)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(this.newMaterial.vendorContact)) {
+      this.errorMessage = '⚠️ Contact number must be exactly 10 digits.';
+      return;
+    }
+
+    // ✅ Check other required fields
     if (
       this.newMaterial.name &&
       this.newMaterial.type &&
-      this.newMaterial.quantity &&
+      this.newMaterial.quantity > 0 &&
       this.newMaterial.expiryDate &&
-      this.newMaterial.vendorName &&
-      this.newMaterial.vendorContact
+      this.newMaterial.vendorName
     ) {
       this.materialService.addMaterial({ ...this.newMaterial });
 
-      // Reset form
+      // Reset form after successful save
       this.newMaterial = {
         name: '',
         type: '',
@@ -44,12 +54,15 @@ export class MaterialEntryComponent {
         entryDate: new Date().toISOString().split('T')[0],
         expiryDate: '',
         vendorName: '',
-        vendorContact: ''
+        vendorContact: '',
       };
-      this.showNotification('✅ Material added successfully!');
 
+      this.showNotification('✅ Material added successfully!');
+    } else {
+      this.errorMessage = '⚠️ Please fill in all required fields.';
     }
   }
+
   private showNotification(message: string) {
     this.notification = message;
     setTimeout(() => (this.notification = null), 3000); // auto-hide after 3s

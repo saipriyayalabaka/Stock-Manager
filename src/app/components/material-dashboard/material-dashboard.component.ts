@@ -16,7 +16,8 @@ export class MaterialDashboardComponent implements OnInit {
   expiringSoonCount = 0;
   expiredMaterials: any[] = [];
   expiringSoonMaterials: any[] = [];
-  loggedInUser: string | null = null;  // ✅ store userId
+  loggedInUser: string | null = null;  
+  materials: any[] = [];   // ✅ strongly typed array
 
   constructor(
     private materialService: MaterialService,
@@ -24,22 +25,25 @@ export class MaterialDashboardComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-     this.materialService.loadFromStorage(); // ensures persistence
-    const materials = this.materialService.getMaterials();
     this.loggedInUser = localStorage.getItem('loggedInUser'); // ✅ get logged in user
 
-    this.totalCount = materials.length;
-    const today = new Date();
+    // ✅ Subscribe to materials
+    this.materialService.getMaterials().subscribe((materials: any[]) => {
+      this.materials = materials;
+      this.totalCount = materials.length;
 
-    this.expiredMaterials = materials.filter((m: any) => new Date(m.expiryDate) < today);
+      const today = new Date();
 
-    this.expiringSoonMaterials = materials.filter((m: any) => {
-      const expDate = new Date(m.expiryDate);
-      const diffDays = (expDate.getTime() - today.getTime()) / (1000 * 3600 * 24);
-      return diffDays > 0 && diffDays <= 7; // next 7 days
+      this.expiredMaterials = materials.filter((m: any) => new Date(m.expiryDate) < today);
+
+      this.expiringSoonMaterials = materials.filter((m: any) => {
+        const expDate = new Date(m.expiryDate);
+        const diffDays = (expDate.getTime() - today.getTime()) / (1000 * 3600 * 24);
+        return diffDays > 0 && diffDays <= 7; // next 7 days
+      });
+
+      this.expiredCount = this.expiredMaterials.length;
+      this.expiringSoonCount = this.expiringSoonMaterials.length;
     });
-
-    this.expiredCount = this.expiredMaterials.length;
-    this.expiringSoonCount = this.expiringSoonMaterials.length;
   }
 }

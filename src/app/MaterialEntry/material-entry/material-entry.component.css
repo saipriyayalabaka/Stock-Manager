@@ -114,3 +114,8 @@ button[type="button"]:hover {
   90% { opacity: 1; }
   100% { opacity: 0; transform: translateY(20px); }
 }
+.error-message {
+  color: #e63946;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}

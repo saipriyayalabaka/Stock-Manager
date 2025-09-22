@@ -38,9 +38,18 @@
   </div>
 
   <div>
-    <label>Vendor Contact:</label>
-    <input type="text" [(ngModel)]="newMaterial.vendorContact" name="vendorContact" required />
-  </div>
+  <label for="vendorContact">Vendor Contact</label>
+  <input
+    type="text"
+    id="vendorContact"
+    [(ngModel)]="newMaterial.vendorContact"
+    name="vendorContact"
+    maxlength="10"
+    required
+  />
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>
+
 
   <button type="submit">Add Material</button>
   <a routerLink="/material-records"><button type="submit">View Materials</button></a>

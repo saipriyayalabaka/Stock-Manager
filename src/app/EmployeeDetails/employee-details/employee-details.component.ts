@@ -14,7 +14,10 @@ export class EmployeeDetailsComponent implements OnInit {
 
   constructor(private authService: AuthService) {}
 
-  ngOnInit() {
-    this.employees = this.authService.getAllUsers();
-  }
+ ngOnInit() {
+  this.authService.getAllUsers().subscribe(data => {
+    this.employees = data;
+  });
+}
+
 }

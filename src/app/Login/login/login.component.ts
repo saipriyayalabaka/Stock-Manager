@@ -23,13 +23,21 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  onLogin() {
-    const success = this.authService.login(this.userId, this.password);
-    if(success) {
-      this.router.navigate(['/material-dashboard']);
-    } else {
-      this.errorMessage = 'Invalid credentials!';
-    }
-  }
+ onLogin() {
+  this.authService.login({ userId: this.userId, password: this.password })
+    .subscribe({
+      next: (response) => {
+        // Save token or session if backend sends one
+        localStorage.setItem('authToken', response.token || 'dummy-token');
+        localStorage.setItem('loggedInUserId', this.userId);
+
+        this.router.navigate(['/material-dashboard']);
+      },
+      error: () => {
+        this.errorMessage = 'Invalid credentials!';
+      }
+    });
+}
+
 }
 

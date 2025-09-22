@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MaterialService } from '../../services/material.service';
 import { FormsModule } from '@angular/forms';
+import { MaterialService } from '../../services/material.service';
 
 @Component({
-  selector: 'app-material-record',
+  selector: 'app-material-list',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './material-records.component.html',
-  styleUrls: ['./material-records.component.css'],
+  styleUrls: ['./material-records.component.css']
 })
 export class MaterialRecordComponent implements OnInit {
   materials: any[] = [];
@@ -18,52 +18,47 @@ export class MaterialRecordComponent implements OnInit {
   constructor(private materialService: MaterialService) {}
 
   ngOnInit() {
-    this.materialService.loadFromStorage();
-    this.materials = this.materialService.getMaterials();
-    this.filteredMaterials = [...this.materials]; // ✅ load all initially
+    this.loadMaterials();
+  }
+
+  loadMaterials() {
+    this.materialService.getMaterials().subscribe(data => {
+      this.materials = data;
+      this.filteredMaterials = [...this.materials]; // ✅ table shows initially
+    });
   }
 
   filterMaterials() {
-    const term = this.searchText.trim().toLowerCase();
+    const term = this.searchText.toLowerCase();
+    this.filteredMaterials = this.materials.filter(m =>
+      m.name.toLowerCase().includes(term) ||
+      m.type.toLowerCase().includes(term) ||
+      m.vendorName.toLowerCase().includes(term)
+    );
+  }
 
-    if (term === '') {
-      // ✅ Reset table when search box is empty
-      this.filteredMaterials = [...this.materials];
-    } else {
-      this.filteredMaterials = this.materials.filter(
-        (m) =>
-          m.name.toLowerCase().includes(term) ||
-          m.type.toLowerCase().includes(term) ||
-          m.vendorName.toLowerCase().includes(term) ||
-          m.vendorContact.toLowerCase().includes(term)
-      );
+  isExpired(date: string): boolean {
+    return new Date(date) < new Date();
+  }
+
+  isNearExpiry(date: string): boolean {
+    const expiry = new Date(date);
+    const today = new Date();
+    const diff = (expiry.getTime() - today.getTime()) / (1000 * 3600 * 24);
+    return diff > 0 && diff <= 30;
+  }
+
+  incrementQuantity(material: any) {
+    this.materialService.updateQuantity(material.id, material.quantity + 1).subscribe(() => {
+      material.quantity += 1;
+    });
+  }
+
+  decrementQuantity(material: any) {
+    if (material.quantity > 0) {
+      this.materialService.updateQuantity(material.id, material.quantity - 1).subscribe(() => {
+        material.quantity -= 1;
+      });
     }
   }
-
-  isExpired(expiryDate: string): boolean {
-    const today = new Date();
-    const expDate = new Date(expiryDate);
-    return expDate < today;
-  }
-
-  isNearExpiry(expiryDate: string): boolean {
-    const today = new Date();
-    const expDate = new Date(expiryDate);
-    const diffTime = expDate.getTime() - today.getTime();
-    const diffDays = diffTime / (1000 * 3600 * 24);
-    return diffDays >= 0 && diffDays <= 7;
-  }
-  incrementQuantity(material: any) {
-  material.quantity++;
-  this.materialService.updateMaterialQuantity(material.id, material.quantity);
-}
-
-decrementQuantity(material: any) {
-  if (material.quantity > 0) {  // prevent negative quantities
-    material.quantity--;
-    this.materialService.updateMaterialQuantity(material.id, material.quantity);
-  }
-}
-
-
 }

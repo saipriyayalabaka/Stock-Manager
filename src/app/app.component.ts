@@ -4,8 +4,8 @@ import { NavbarComponent } from './Navbar/navbar/navbar.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, NavbarComponent],   // ✅ works only if MaterialDashboardComponent is standalone
+  standalone: true,  // ✅ mark as standalone
+  imports: [RouterOutlet, NavbarComponent], // ✅ bring in dependencies
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
