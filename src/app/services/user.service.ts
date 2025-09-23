@@ -6,15 +6,13 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class MaterialService {
-  private apiUrl = 'http://localhost:8000/materials'; // FastAPI backend
+  private apiUrl = 'http://localhost:8000/employeeDetails'; // FastAPI backend
 
   constructor(private http: HttpClient) {}
 
-  getMaterials(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/`);
-  }
+  
 
-  addMaterial(material: any): Observable<any> {
+  add(material: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/`, material);
   }
 

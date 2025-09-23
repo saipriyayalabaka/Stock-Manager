@@ -45,7 +45,7 @@
   </div>
 </td>
 
-      <td data-label="Entry Date">{{ m.entryDate }}</td>
+      <td data-label="Entry Date">{{ m.createdAt | date:'yyyy-mm-dd' }}</td>
       <td data-label="Expiry Date">{{ m.expiryDate }}</td>
       <td data-label="Vendor Name">{{ m.vendorName }}</td>
       <td data-label="Vendor Contact">{{ m.vendorContact }}</td>

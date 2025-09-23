@@ -16,8 +16,12 @@ export class EmployeeDetailsComponent implements OnInit {
 
  ngOnInit() {
   this.authService.getAllUsers().subscribe(data => {
+    console.log("API Response:", data);  // 👀 Check what comes here
     this.employees = data;
+  }, error => {
+    console.error("Error fetching users:", error);
   });
 }
+
 
 }

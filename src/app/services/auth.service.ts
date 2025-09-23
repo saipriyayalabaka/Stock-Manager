@@ -12,7 +12,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  register(user: any): Observable<any> {
+  register(user: any) {
     return this.http.post(`${this.apiUrl}/register`, user);
   }
   
@@ -50,7 +50,7 @@ export class AuthService {
     return localStorage.getItem("loginTime");
   }
   getAllUsers(): Observable<any[]> {
-  return this.http.get<any[]>(`${this.apiUrl}/`);
+  return this.http.get<any[]>('http://localhost:5000/api/users');
 }
 getUserDetails(userId: string): Observable<any> {
   return this.getProfile(userId);
